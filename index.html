@@ -27,7 +27,7 @@ nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14.5px}
 nav a:hover{color:var(--fg)}
 .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
 .hero h1{font-family:var(--display);font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-.hero p.lede{font-size:19px;max-width:62ch;margin:0 0 24px;color:var(--fg)}
+.hero p.lede{font-size:19px;max-width:64ch;margin:0 0 24px;color:var(--fg)}
 .hero p.sub{color:var(--muted);max-width:66ch;margin:0 0 28px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:28px;align-items:start}
 .headshot{width:150px;height:150px;border-radius:50%;object-fit:cover;border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.14);display:block}
@@ -81,8 +81,8 @@ footer a{color:var(--muted)}
     <div class="hero-grid">
     <div>
     <h1>I move messy customer data into new systems, flagging every problem so nothing gets missed.</h1>
-    <p class="lede">Implementation Engineer: Data Migration and Customer Onboarding. Python, SQL, YAML, AWS (S3, EC2, IAM), Linux, Bash, APIs, n8n. Remote · Schererville, IN (Chicago area).</p>
-    <p class="sub">Trainer turned implementation engineer. Nearly twenty years coaching people one on one, thirteen of them as a certified trainer, getting clients from messy starting points to their goals step by step. Three shipped projects below: a fail-closed migration validator, an ML service with CI and a hosted demo, and a rules-driven coaching app, plus a smaller n8n integration build.</p>
+    <p class="lede">Implementation Engineer: Data Migration and Customer Onboarding. Python, SQL, YAML, AWS, Terraform, Kubernetes, Docker, FastAPI, n8n, APIs. Remote · Schererville, IN (Chicago area).</p>
+    <p class="sub">Trainer turned implementation engineer. Nearly twenty years coaching people one on one, thirteen of them as a certified trainer, getting clients from messy starting points to their goals step by step. Below are the data-migration, integration, quality, and cloud-operations builds I've shipped—every repository backed by automated tests and green CI.</p>
     </div>
     <img class="headshot" src="assets/headshot.jpg" alt="Michael Martiradonna" width="150" height="150">
     </div>
@@ -96,22 +96,23 @@ footer a{color:var(--muted)}
 
   <section id="projects">
     <h2>Projects</h2>
-    <div class="kicker">Three shipped projects and a smaller integration build, each with its code and test results</div>
+    <div class="kicker">Flagship projects, integration builds, and cloud operations — every repo with code, tests, and green CI</div>
     <div class="projects">
 
       <article class="card">
         <div class="text">
           <div class="role">Headline project · data migration</div>
           <h3>Cutover</h3>
-          <p>A fail-closed toolkit for moving a legacy export into a new system: validate against reviewed rules, map columns, reconcile source against target field by field, upload to S3 with hash verification, and sign off with a runbook. It flags every problem and blocks the handoff until it's resolved.</p>
-          <p class="proof">34 automated tests · CI green · two worked examples (a property-management tenant export, a legacy parts list into a cloud table) · byte-for-byte field comparison and SHA-256 checksums</p>
-          <p class="proof">Extended: SQL checks (joins, window functions, subqueries) that match the Python validator record for record (12 of 12) · a run on AWS EC2 under a least-privilege IAM role scoped to one S3 prefix · a Salesforce destination: custom object, validation rule, and a 200-row import reconciled in a report and dashboard</p>
-          <div class="stack">Python · SQL · YAML · SHA-256 · boto3/S3 · AWS EC2/IAM · Salesforce · GitHub Actions</div>
+          <p>A fail-closed toolkit for moving a legacy export into a new system: validate against reviewed rules, generate a customer-facing HTML readiness scorecard, map columns without altering values, reconcile source against target field by field, upload to S3 with SHA-256 verification, and sign off with a runbook. Includes a local-LLM rule drafter gated by hash-bound human approval and a zero-upload Pyodide browser demo.</p>
+          <p class="proof">84 automated tests (73 core, 8 HubSpot, 3 browser demo) · CI green on Python 3.12 &amp; 3.13 · HTML readiness scorecard (94.0% Not ready → 100.0% Ready) · Ollama AI-in-a-box rule drafter with SHA-256 approval gate</p>
+          <p class="proof">SQL parity checks matching Python 12 of 12 · AWS EC2/IAM runbook · live Salesforce and HubSpot CRM v3 API loads (200 AppFolio-style records each, reconciled 109/44/47; idempotent HubSpot re-run created 0 duplicates)</p>
+          <div class="stack">Python · SQL · YAML · SHA-256 · AWS (S3, EC2, IAM) · Salesforce · HubSpot API · Ollama · Pyodide · GitHub Actions</div>
           <div class="links">
             <a class="btn primary" href="https://github.com/MichaelMartiradonna/cutover">Code and demos</a>
-            <a class="btn" href="https://github.com/MichaelMartiradonna/cutover/tree/main/sql">SQL checks</a>
-            <a class="btn" href="https://github.com/MichaelMartiradonna/cutover/blob/main/deploy/aws.md">AWS runbook</a>
-            <a class="btn" href="https://github.com/MichaelMartiradonna/cutover/tree/main/destinations/salesforce">Salesforce destination</a>
+            <a class="btn" href="https://github.com/MichaelMartiradonna/cutover/tree/main/ai">AI rules</a>
+            <a class="btn" href="https://github.com/MichaelMartiradonna/cutover/tree/main/destinations/hubspot">HubSpot</a>
+            <a class="btn" href="https://github.com/MichaelMartiradonna/cutover/tree/main/destinations/salesforce">Salesforce</a>
+            <a class="btn" href="https://github.com/MichaelMartiradonna/cutover/tree/main/demo">Browser demo</a>
           </div>
         </div>
         <div class="visual">
@@ -122,10 +123,59 @@ row,rule,why
 42,D001,move_in_date must be an exact YYYY-MM-DD date.
 88,E001,"status must be exactly active, notice, or vacant."
 131,U001,Duplicate unit and name; also in CSV record(s): 132.
-<span class="dim">… 12 rejections. No clean.csv written. No checksum. Human review required.</span>
+<span class="dim">… 12 rejections. No clean.csv written. Scorecard: Not ready (94.0%).</span>
 
 <span class="dim">PS&gt;</span> python reconcile.py run-02/clean.csv run-02/target.csv --key unit --out run-02
-<span class="ok">Verdict: PASS (14 checks, 0 failed)</span></pre>
+<span class="ok">Verdict: PASS (14 checks, 0 failed) · HubSpot re-run: 0 duplicates</span></pre>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="text">
+          <div class="role">Onboarding &amp; integration automation</div>
+          <h3>Intake webhook &amp; onboarding pipeline</h3>
+          <p>Self-hosted Docker n8n workflows that validate JSON intake submissions with CSV formula-injection protection and run an end-to-end Zero-to-Live onboarding pipeline: browser intake form → n8n webhook → real Cutover validation → HubSpot API upserts on pass, or Zendesk / local JSON fallback ticket and fix-request email on reject.</p>
+          <p class="proof">12 single-record Newman requests (24 assertions, 0 unguarded CSV formula cells) · 3 onboarding Newman requests (7 assertions) + 5 Python E2E tests · X-Runner-Token auth · Docker E2E CI green</p>
+          <div class="stack">n8n · Docker · Postman/Newman · Python · HubSpot API · Zendesk · GitHub Actions</div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/MichaelMartiradonna/intake-webhook">Code</a>
+          </div>
+        </div>
+        <div class="visual">
+          <img src="https://raw.githubusercontent.com/MichaelMartiradonna/intake-webhook/main/docs/workflow-canvas.png" alt="The intake validation workflow in n8n: webhook, validation, then accepted and rejected branches that log to CSV and reply" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="text">
+          <div class="role">Integration reliability</div>
+          <h3>HookGuard</h3>
+          <p>A webhook receiver built the way integrations need it: it verifies each sender's signature, processes every event once even when the sender repeats it, retries deliveries the downstream system can't take yet, and parks what keeps failing in a dead-letter queue an operator can replay.</p>
+          <p class="proof">43 automated tests · HMAC-SHA256 signatures with replay protection · idempotency keys · exponential-backoff retries · crash-safe delivery leases · CI green</p>
+          <div class="stack">Python · FastAPI · SQLite · pytest · GitHub Actions</div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/MichaelMartiradonna/hookguard">Code</a>
+          </div>
+        </div>
+        <div class="visual">
+          <img src="https://raw.githubusercontent.com/MichaelMartiradonna/hookguard/main/docs/demo-run.png" alt="HookGuard's end-to-end demo: a forged webhook rejected, a duplicate processed once, retries with backoff, and a dead-lettered event replayed" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="text">
+          <div class="role">Data quality</div>
+          <h3>Data-quality monitor</h3>
+          <p>SQL checks in DuckDB that compare each new CSV drop of a recurring data feed with a baseline and catch what silently breaks it: renamed or retyped columns, missing rows, fields that stop being filled, and shifted distributions. GitHub Actions publishes the result as an HTML health report.</p>
+          <p class="proof">Caught all 8 planted faults across 8 synthetic weekly drops with no false alarms (89 checks) · schema, volume, null-rate and PSI drift checks in plain SQL · 14 tests · report rebuilt in CI every week</p>
+          <div class="stack">SQL · DuckDB · Python · GitHub Actions · GitHub Pages</div>
+          <div class="links">
+            <a class="btn primary" href="https://michaelmartiradonna.github.io/data-quality-monitor/">Live report</a>
+            <a class="btn" href="https://github.com/MichaelMartiradonna/data-quality-monitor">Code</a>
+          </div>
+        </div>
+        <div class="visual">
+          <img src="https://raw.githubusercontent.com/MichaelMartiradonna/data-quality-monitor/main/docs/health-report.png" alt="The data health report: each weekly drop with its schema, volume, null-rate and distribution checks, failures highlighted" loading="lazy">
         </div>
       </article>
 
@@ -150,11 +200,11 @@ row,rule,why
 
       <article class="card">
         <div class="text">
-          <div class="role">Rules-driven coaching app</div>
+          <div class="role">Rules-driven coaching app &amp; QA</div>
           <h3>Gym Swap</h3>
           <p>When a planned exercise's equipment is busy or missing, Gym Swap offers a reviewed substitute and explains the tradeoffs. A deterministic rules engine decides; an optional explanation layer only cites reviewed coaching notes, so the advice comes from reviewed notes, not from a model. The first public piece of seeform, a longer project on movement coaching.</p>
-          <p class="proof">133 exercises · 270 reviewed comparisons · 357 automated tests in the source suite · shipped through a Lab-first release process with phone acceptance checks</p>
-          <p class="proof">Playwright suite in CI on desktop and phone · manual test plan with 7 Jira bugs and a Zendesk support workflow</p>
+          <p class="proof">Build 2.8.2 live · 133 exercises · 270 reviewed comparisons · 362 automated tests in the source suite · shipped through a Lab-first release process with phone acceptance checks</p>
+          <p class="proof">Fixed all 7 Jira-filed QA bugs (GS-1–GS-7) with a 26-check Playwright regression suite (desktop &amp; phone, green in CI) and a Zendesk support workflow (views, macros, triggers, SLA policy)</p>
           <div class="stack">JavaScript · esbuild · retrieval over reviewed notes · Cloudflare Pages · Playwright · Jira · Zendesk</div>
           <div class="links">
             <a class="btn primary" href="https://gymswap.seeform.ai">Live demo</a>
@@ -169,16 +219,45 @@ row,rule,why
 
       <article class="card">
         <div class="text">
-          <div class="role">Integration build</div>
-          <h3>Intake webhook</h3>
-          <p>A self-hosted n8n workflow that validates JSON intake submissions from a webhook, returns every rejected field in one response, and logs accepted and rejected submissions to CSV; tested with a Postman collection (9 requests, 18 assertions, all passing).</p>
-          <div class="stack">n8n · Docker · Postman · JSON</div>
+          <div class="role">Kubernetes operations</div>
+          <h3>Kubernetes intake service</h3>
+          <p>A hardened, non-root, read-only-rootfs Python validation API configured for Kubernetes with liveness and readiness probes, ConfigMap and Secret separation, Calico default-deny-all NetworkPolicy, CPU-driven HorizontalPodAutoscaler, and automated zero-cost kind E2E verification in GitHub Actions.</p>
+          <p class="proof">12 unit &amp; kustomize tests · Calico NetworkPolicy blocks unlabeled pods (curl exit 28) · pod-kill self-healing back to 2/2 ready in 3s · HPA scaled 2 → 4 pods at 344%/50% CPU in kind CI</p>
+          <div class="stack">Kubernetes · kind · Calico · Docker · Python · GitHub Actions</div>
           <div class="links">
-            <a class="btn primary" href="https://github.com/MichaelMartiradonna/intake-webhook">Code</a>
+            <a class="btn primary" href="https://github.com/MichaelMartiradonna/k8s-intake-service">Code</a>
+            <a class="btn" href="https://github.com/MichaelMartiradonna/k8s-intake-service/actions">CI runs</a>
           </div>
         </div>
         <div class="visual">
-          <img src="https://raw.githubusercontent.com/MichaelMartiradonna/intake-webhook/main/docs/workflow-canvas.png" alt="The intake validation workflow in n8n: webhook, validation, then accepted and rejected branches that log to CSV and reply" loading="lazy">
+<pre class="term"><span class="dim">$</span> bash scripts/verify_kind.sh
+<span class="ok">Missing API key: 401 · Valid: 201 · Invalid: 400</span>
+<span class="ok">PASS: NetworkPolicy blocked rogue-client (exit 28)</span>
+
+<span class="dim"># Self-healing proof (delete 1 of 2 pods)</span>
+pod "intake-api-75785964b-6hrg6" deleted
+<span class="ok">deployment "intake-api" rolled out (2/2 Ready in 3s)</span>
+
+<span class="dim"># HPA CPU load test (min 2, max 5 @ 50% CPU)</span>
+intake-api-hpa  cpu: 344%/50%  desiredReplicas=4
+<span class="ok">PASS: All Kubernetes verification checks succeeded.</span></pre>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="text">
+          <div class="role">Cloud security &amp; FinOps IaC</div>
+          <h3>AWS cloud guardrail</h3>
+          <p>Terraform infrastructure that watches CloudTrail via EventBridge for risky public SSH/RDP security-group rules (0.0.0.0/0), triggers a Lambda analyzer with deterministic fallback to deliver human-in-the-loop rollback commands over SNS, and runs a read-only FinOps scanner for zombie EBS volumes and idle Elastic IPs.</p>
+          <p class="proof">8 unit tests + terraform validate CI green · live us-east-1 deploy (22 resources under active AWS Budgets) · 23.4s end-to-end SNS alert delivery · same-day terraform destroy</p>
+          <div class="stack">Terraform · AWS (CloudTrail, EventBridge, Lambda, Bedrock, SNS, Budgets) · Python · GitHub Actions</div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/MichaelMartiradonna/aws-cloud-guardrail">Code</a>
+            <a class="btn" href="https://github.com/MichaelMartiradonna/aws-cloud-guardrail/blob/main/docs/teardown-proof.md">Live run &amp; teardown proof</a>
+          </div>
+        </div>
+        <div class="visual">
+          <img src="https://raw.githubusercontent.com/MichaelMartiradonna/aws-cloud-guardrail/main/docs/screenshots/02-sns-security-alert.png" alt="Redacted live AWS SNS security alert delivered 23.4 seconds after opening port 22 on an empty test security group, showing the rollback CLI command" loading="lazy">
         </div>
       </article>
 
@@ -189,7 +268,7 @@ row,rule,why
     <h2>About</h2>
     <div class="kicker">Why implementation work</div>
     <p>For nearly twenty years I have coached people one on one, thirteen of them as a certified trainer. The job is the same every time: take a client with a messy starting point, understand what they actually have, and get them to the goal step by step with every problem flagged, not hidden. Implementation work is the same job with data. At the Captain James A. Lovell Federal Health Care Center I resolved an average of 80 tickets a week for clinical staff with 100% satisfaction, and in my own training business I ran the technology end to end: a CRM, a mobile app and a course platform, including leading the migration of client records, scheduling and course content onto them.</p>
-    <p>I also build. The three projects above are the evidence: a migration validator that refuses to guess, an ML service with honest metrics and CI, and a coaching app with 350+ tests, plus an n8n intake webhook tested with Postman. I still train select clients through my own business, <a href="https://chitownperformancelab.com">Chi-Town Performance Lab</a>; seeform is where the coaching and the engineering meet.</p>
+    <p>I also build. The projects above are the evidence: a fail-closed migration toolkit with CRM destinations and human-gated AI rule drafting, reliable webhook and n8n onboarding pipelines, a DuckDB data-quality monitor, a tested ML service, a rules-driven coaching app with 360+ tests, and CI-verified Kubernetes and Terraform AWS operations. I still train select clients through my own business, <a href="https://chitownperformancelab.com">Chi-Town Performance Lab</a>; seeform is where the coaching and the engineering meet.</p>
     <div class="creds">
       <span>TripleTen AI/ML bootcamp + Data Analyst</span><span>Roosevelt University, CS coursework</span><span>NASM CPT · PES · CES</span>
     </div>
